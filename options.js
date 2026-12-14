@@ -89,7 +89,9 @@ chrome.storage.local.get(["wtChatPinsOn", "wtChatPins"], (r) => {
 $("pinsOn").addEventListener("change", () => chrome.storage.local.set({ wtChatPinsOn: $("pinsOn").checked }));
 
 // ---------- atualização pelo GitHub ----------
-const INSTALL_CMD = "cd ~/Projetos && git clone https://github.com/rodrigopicoli-prog/whatsapp-transcritor.git && bash whatsapp-transcritor/updater/install-mac.sh";
+const INSTALL_CMD = /Win/i.test(navigator.platform)
+  ? "No PowerShell: irm https://raw.githubusercontent.com/rodrigopicoli-prog/whatsapp-transcritor/main/updater/setup-windows.ps1 | iex"
+  : "No Terminal: cd ~/Projetos && git clone https://github.com/rodrigopicoli-prog/whatsapp-transcritor.git && bash whatsapp-transcritor/updater/install-mac.sh";
 $("ver").textContent = chrome.runtime.getManifest().version;
 function showUpd(r) {
   $("updBtn").hidden = true;
@@ -118,7 +120,15 @@ $("updBtn").addEventListener("click", () => {
     $("updBtn").disabled = false;
     $("updBtn").textContent = "⬇️ Atualizar agora";
     $("updMsg").textContent = r && r.noHost
-      ? "O atualizador ainda não está instalado neste computador. No Terminal, rode uma vez:\n" + INSTALL_CMD
+      ? "O atualizador ainda não está instalado neste computador. Rode uma vez:\n" + INSTALL_CMD
       : "Não deu certo: " + ((r && r.error) || "erro desconhecido");
   });
 });
+
+// ---------- esperando você ----------
+chrome.storage.local.get(["wtWaitOn", "wtWaitDays"], (r) => {
+  $("waitOn").checked = r.wtWaitOn !== false;
+  $("waitDays").value = String(r.wtWaitDays || 7);
+});
+$("waitOn").addEventListener("change", () => chrome.storage.local.set({ wtWaitOn: $("waitOn").checked }));
+$("waitDays").addEventListener("change", () => chrome.storage.local.set({ wtWaitDays: Number($("waitDays").value) }));

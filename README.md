@@ -10,6 +10,13 @@ Coloca um botão **📝 Transcrever** embaixo de cada áudio recebido no WhatsAp
 2. No Chrome: `chrome://extensions` → **Modo do desenvolvedor** → **Carregar sem compactação** → escolha `~/Projetos/whatsapp-transcritor`.
 3. Pronto. Quando tiver versão nova, o ícone da extensão mostra **↑**: clique nele e em **⬇️ Atualizar agora**.
 
+## Instalar (Windows) — com atualização automática pelo GitHub
+1. Abra o **PowerShell** (menu Iniciar → digite PowerShell) e rode:
+   ```
+   irm https://raw.githubusercontent.com/rodrigopicoli-prog/whatsapp-transcritor/main/updater/setup-windows.ps1 | iex
+   ```
+2. No Chrome: `chrome://extensions` → **Modo do desenvolvedor** → **Carregar sem compactação** → escolha a pasta `whatsapp-transcritor` dentro da sua pasta de usuário.
+
 ## Instalar (manual)
 1. Abra `chrome://extensions` e ative o **Modo do desenvolvedor**.
 2. Clique em **Carregar sem compactação** e escolha esta pasta (`whatsapp-transcritor`).

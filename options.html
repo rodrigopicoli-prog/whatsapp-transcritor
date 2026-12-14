@@ -66,6 +66,15 @@
   <ul id="deleted" style="padding-left:18px;margin:8px 0;max-height:220px;overflow:auto"></ul>
   <button id="clearDeleted" style="background:#e9edef;color:#1f2c34">Limpar lista de apagadas</button>
 
+  <h1 style="margin-top:20px">⏳ Esperando você</h1>
+  <div class="row" style="margin-top:0">
+    <input id="waitOn" type="checkbox">
+    <label for="waitOn">Mostrar conversas que estão esperando minha resposta</label>
+  </div>
+  <label for="waitDays">Considerar mensagens dos últimos</label>
+  <select id="waitDays"><option value="1">1 dia</option><option value="3">3 dias</option><option value="7">7 dias</option><option value="15">15 dias</option><option value="30">30 dias</option></select>
+  <small>Clique no ✓ de uma conversa para tirá-la do painel até chegar mensagem nova.</small>
+
   <h1 style="margin-top:20px">📌 Fixar conversas</h1>
   <div class="row" style="margin-top:0">
     <input id="pinsOn" type="checkbox">

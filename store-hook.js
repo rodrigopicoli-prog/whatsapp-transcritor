@@ -140,6 +140,41 @@
         try { await Cmd.openChatBottom({ chat: ch }); } catch (_) { await Cmd.openChatBottom(ch); }
       } catch (err) { console.debug("[Transcritor] não abriu a conversa", err); }
     });
+
+    // ---------- "Esperando você": conversas cuja última mensagem é do contato (waiting.js) ----------
+    const REAL = ["chat", "ptt", "audio", "image", "video", "document", "sticker", "location", "vcard", "multi_vcard", "poll_creation", "list", "interactive", "album"];
+    const LBL = { image: "📷 Foto", video: "🎥 Vídeo", ptt: "🎤 Áudio", audio: "🎤 Áudio", document: "📄 Documento", sticker: "Figurinha", location: "📍 Localização", vcard: "👤 Contato", multi_vcard: "👤 Contatos", poll_creation: "📊 Enquete", album: "📷 Fotos" };
+    function lastReal(ch) {
+      try {
+        const arr = typeof ch.msgs.getModelsArray === "function" ? ch.msgs.getModelsArray() : ch.msgs.models || [];
+        for (let i = arr.length - 1; i >= 0; i--) if (REAL.includes(arr[i].type) || arr[i].type === "revoked") return arr[i];
+      } catch (_) {}
+      return null;
+    }
+    let lastWait = "";
+    setInterval(() => {
+      try {
+        let cfg = {};
+        try { cfg = JSON.parse(root.dataset.wtWaitCfg || "{}"); } catch (_) {}
+        if (cfg.off) { if (root.dataset.wtWaitingInfo !== "[]") root.dataset.wtWaitingInfo = "[]"; return; }
+        const maxAge = (cfg.days || 7) * 86400;
+        const now = Date.now() / 1000;
+        const out = [];
+        C.Chat.getModelsArray().forEach((ch) => {
+          const id = str(ch.id);
+          if (!id || /@g\.us$|@newsletter$|@broadcast$|^status@|@bot$/.test(id) || ch.archive) return;
+          if (ch.isSelf || /\(você\)$/.test(ch.formattedTitle || "")) return;
+          const m = lastReal(ch);
+          if (!m || !m.id || m.id.fromMe || m.type === "revoked") return;
+          if (!m.t || now - m.t > maxAge) return;
+          const txt = m.type === "chat" ? m.body : m.caption || LBL[m.type] || "";
+          out.push({ id, name: ch.formattedTitle || ch.name || id.split("@")[0], t: m.t, preview: String(txt || "").slice(0, 120), unread: ch.unreadCount || 0, pic: pic(ch), active: !!ch.active });
+        });
+        out.sort((a, b) => a.t - b.t); // quem espera há mais tempo primeiro
+        const j = JSON.stringify(out);
+        if (j !== lastWait) { lastWait = j; root.dataset.wtWaitingInfo = j; }
+      } catch (_) {}
+    }, 1500);
     console.debug("[Transcritor] guardando mensagens recebidas para recuperar apagadas");
     return true;
   }
