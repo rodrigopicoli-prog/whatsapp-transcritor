@@ -74,12 +74,15 @@ body.dark .wt-pin-btn, html.dark .wt-pin-btn { background: #3b4a54; }
 
 /* Conversas fixadas pela extensão */
 .wt-cpin {
-  position: absolute; right: 64px; top: 8px; z-index: 5; display: none;
-  border: 0; border-radius: 50%; width: 26px; height: 26px; padding: 0; line-height: 26px;
-  font-size: 13px; cursor: pointer; background: #3b4a54; box-shadow: 0 1px 3px rgba(0,0,0,.35);
+  position: absolute; right: 64px; top: 12px; z-index: 5; display: none;
+  width: 16px; height: 16px; padding: 0; border: 0; background: #8696a0; cursor: pointer;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M16 3l5 5-2 .5-3.5 3.5.5 4-1.5 1.5-3.5-3.5L6 19l-1 0 0-1 5-5-3.5-3.5L8 8l4 .5L15.5 5z'/></svg>") center / contain no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M16 3l5 5-2 .5-3.5 3.5.5 4-1.5 1.5-3.5-3.5L6 19l-1 0 0-1 5-5-3.5-3.5L8 8l4 .5L15.5 5z'/></svg>") center / contain no-repeat;
+  font-size: 0; opacity: .8;
 }
 [role="row"]:hover > .wt-cpin, [role="listitem"]:hover > .wt-cpin { display: block; }
-.wt-cpin[data-on="true"] { display: block; background: #ffd54f; right: 64px; }
+.wt-cpin:hover { opacity: 1; background: #e9edef; }
+.wt-cpin[data-on="true"] { display: block; background: #f15c6d; opacity: 1; }
+.wt-cpin[data-on="true"]:hover { background: #ff7b89; }
 .wt-cpanel {
   flex: 0 0 auto; max-height: 42vh; overflow-y: auto; background: #111b21; color: #e9edef;
   border-bottom: 1px solid #222d34;

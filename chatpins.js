@@ -166,7 +166,7 @@
     const on = !!findPin(name);
     if (btn.dataset.on !== String(on)) {
       btn.dataset.on = String(on);
-      btn.textContent = "📌";
+      btn.textContent = "";
       btn.title = on ? "Desafixar conversa (extensão)" : "Fixar conversa no topo (extensão)";
     }
   }
