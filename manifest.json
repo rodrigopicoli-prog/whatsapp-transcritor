@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Transcritor de Áudios do WhatsApp",
+  "version": "1.7.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5HAMzXO6tMPCFoWMVd/6DSdPZWMABNjATulho2fpJJL/dodz3V+YD9y0WPeJ68tFX2WqPcOlRvCPru8HqErewR14Xbs3GwLeFS4Rrj0Nv28JM9bKao94D4+DZSh0WaID/sjY20b8HRnZXFnH7aj5Kf7bvjzFF7RjPQxGTjEb1KXahe1q+FpTFn0mg80WbVsgjxF/jZfbMC1IfBQJhJj9p3Twm+ApBei+wSLrcdFlvSNEWDhKq8N2ZOZWRuav7GLbijqfdIH9kZlLpRWJlSuV206dwJc8mZBQft7G72ek1NSSmrVEj5pnjoh7ctbH0LJQOMbOEZFSwVqJ8E0PHpD1BwIDAQAB",
+  "description": "Transcreve áudios, mostra mensagens apagadas, fixa quantas conversas quiser e mostra as listas de cada conversa no WhatsApp Web.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "nativeMessaging",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://api.groq.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "page-hook.js",
+        "store-hook.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "content.js",
+        "lists.js",
+        "deleted.js",
+        "chatpins.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "options.html",
+    "default_title": "Transcritor de Áudios"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

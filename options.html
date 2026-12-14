@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transcritor de Áudios do WhatsApp</title>
+<style>
+  body { font: 14px system-ui, sans-serif; width: 340px; margin: 0; padding: 16px; color: #1f2c34; }
+  h1 { font-size: 16px; margin: 0 0 12px; color: #075e54; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  input[type=text], input[type=password], select { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .row label { margin: 0; font-weight: 400; }
+  button { margin-top: 14px; width: 100%; padding: 8px; border: 0; border-radius: 6px; background: #25d366; color: #fff; font-weight: 600; cursor: pointer; }
+  small { color: #667781; display: block; margin-top: 4px; }
+  #status { margin-top: 8px; color: #075e54; min-height: 1em; }
+</style>
+</head>
+<body>
+  <h1>🎙️ Transcritor de Áudios</h1>
+  <div id="upd" style="background:#f0f2f5;border-radius:8px;padding:10px;margin-bottom:8px">
+    <div id="updText">Versão <b id="ver"></b> · verificando atualização…</div>
+    <button id="updBtn" hidden style="margin-top:8px">⬇️ Atualizar agora</button>
+    <button id="checkBtn" style="margin-top:8px;background:#e9edef;color:#1f2c34">Procurar atualização</button>
+    <small id="updMsg" style="white-space:pre-wrap"></small>
+  </div>
+
+  <label for="provider">Serviço de transcrição</label>
+  <select id="provider">
+    <option value="groq">Groq (Whisper) — rápido, tem plano gratuito</option>
+    <option value="openai">OpenAI</option>
+  </select>
+
+  <label for="apiKey">Chave de API</label>
+  <input id="apiKey" type="password" placeholder="Cole sua chave aqui" autocomplete="off">
+  <small id="keyHelp"></small>
+
+  <label for="model">Modelo (opcional)</label>
+  <input id="model" type="text" placeholder="">
+
+  <label for="language">Idioma dos áudios</label>
+  <input id="language" type="text" placeholder="pt">
+
+  <div class="row">
+    <input id="auto" type="checkbox">
+    <label for="auto">Transcrever automaticamente quando eu tocar um áudio</label>
+  </div>
+
+  <button id="save">Salvar</button>
+  <div id="status"></div>
+
+  <h1 style="margin-top:20px">🏷️ Etiquetas de listas</h1>
+  <div class="row" style="margin-top:0">
+    <input id="showTags" type="checkbox">
+    <label for="showTags">Mostrar as listas de cada conversa</label>
+  </div>
+  <small>Para ensinar uma lista: no WhatsApp, filtre pela lista e clique em <b>“Ler lista”</b> no pé da coluna de conversas. Refaça quando mudar alguém de lista.</small>
+  <ul id="lists" style="padding-left:18px;margin:8px 0"></ul>
+  <button id="clearLists" style="background:#e9edef;color:#1f2c34">Apagar listas lidas</button>
+
+  <h1 style="margin-top:20px">🗑️ Mensagens apagadas</h1>
+  <div class="row" style="margin-top:0">
+    <input id="showDeleted" type="checkbox">
+    <label for="showDeleted">Mostrar o que estava escrito nas mensagens apagadas</label>
+  </div>
+  <small>Guarda as mensagens recebidas por 30 dias, só neste navegador. O WhatsApp Web precisa estar aberto quando a mensagem chega.</small>
+  <ul id="deleted" style="padding-left:18px;margin:8px 0;max-height:220px;overflow:auto"></ul>
+  <button id="clearDeleted" style="background:#e9edef;color:#1f2c34">Limpar lista de apagadas</button>
+
+  <h1 style="margin-top:20px">📌 Fixar conversas</h1>
+  <div class="row" style="margin-top:0">
+    <input id="pinsOn" type="checkbox">
+    <label for="pinsOn">Fixar quantas conversas eu quiser (botão 📌 ao passar o mouse na lista)</label>
+  </div>
+  <small id="pinsInfo"></small>
+  <script src="options.js"></script>
+</body>
+</html>
